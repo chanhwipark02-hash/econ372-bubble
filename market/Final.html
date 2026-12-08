@@ -1,0 +1,14 @@
+{{ block title }}Your payment{{ endblock }}
+{{ block content }}
+<table class="table" style="max-width:640px">
+  <tr><th>Cash at the end of the last round</th><td>{{ cash_end }} points</td></tr>
+  <tr><th>Forecast bonus (round {{ bonus_round }} was drawn)</th><td>{{ bonus_points }} points</td></tr>
+  <tr><th>Total points</th><td>{{ payoff_points }} = {{ payoff_money }}</td></tr>
+  <tr><th>Show-up fee</th><td>{{ show_up_fee }}</td></tr>
+  <tr><th>Your total payment</th><td><b>{{ total }}</b></td></tr>
+</table>
+<p style="color:#555">Forecast bonus details: in round {{ bonus_round }} your forecast was {{ bonus_forecast }}.
+The realized value from that round on was {{ bonus_realized_value }} points.
+{{ if bonus_won }}Your forecast was within 10%, so you won the bonus.{{ else }}Your forecast was not within 10%, so you did not win the bonus.{{ endif }}</p>
+<p>Thank you for taking part. Please stay seated until you are called for payment.</p>
+{{ endblock }}

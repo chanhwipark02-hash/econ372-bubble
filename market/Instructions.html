@@ -1,0 +1,65 @@
+{{ block title }}Instructions{{ endblock }}
+{{ block content }}
+<p>Thank you for taking part in this experiment. You can earn money and payments will be paid privately at the
+end of the session.</p>
+<p>Please read the instructions carefully. Please do not talk with other participants. If you have questions,
+raise your hand.</p>
+
+<p>Throughout this experiment, you will trade with 8 other people in a small market. You will trade shares for
+points, and those points will correspond to money for payment later (1 point = 1 cent).</p>
+<p>There are 2 practice rounds (not paid) and then 15 paid rounds. You will begin the session with a mix of cash
+and shares.</p>
+<p>There are 3 possible starting mixes and three people get each one. All three mixes have the same expected
+value: 1,305 points.</p>
+<p>The table below describes the possible mixes:</p>
+<table class="table" style="max-width:420px;text-align:center">
+  <tr><th>Shares</th><th>Cash (points)</th></tr>
+  <tr><td>1</td><td>945</td></tr>
+  <tr><td>2</td><td>585</td></tr>
+  <tr><td>3</td><td>225</td></tr>
+</table>
+<p>You can always see your shares and cash on the screen.</p>
+
+<h4>Shares Payment:</h4>
+<p>At the end of each round, each share pays a dividend, which is simply points added to the cash of whoever
+owns it. The computer will pick a dividend payment at random and all shares are paid that same dividend in the
+given round.</p>
+<p>There are four possible dividend amounts: 0, 8, 28, and 60 points and each one is equally likely (25% chance).
+On average, a share pays (0 + 8 + 28 + 60) / 4 = 24 points per round. After the last round, shares are worth
+nothing. Only your cash + show up fee + potential forecast incentive is paid.</p>
+
+<h4>True value of a share</h4>
+<p>If you held one share until the end, you collect on average 24 points for each round that is left. So
+fundamental value = 24 points x the number of rounds left (counting the current round). The true value is shown
+at the top of your screen in every round.</p>
+
+<h4>Actions in each round</h4>
+<ol>
+  <li><b>Forecast:</b> You will enter what you think the realized value of the asset will be for the remaining
+    rounds.</li>
+  <li><b>Information:</b> You will see information on the screen.
+    {{ if treatment == 'baseline' }}It shows your own forecast.{{ endif }}
+    {{ if treatment == 'consensus' }}It shows your own forecast, along with the median forecast of all traders in your market (the middle one when the forecasts are lined up from lowest to highest).{{ endif }}
+    {{ if treatment == 'loudest' }}It shows your own forecast and the median forecast (the middle one when the forecasts are lined up from lowest to highest) of the three traders in your market with the highest forecast values.{{ endif }}
+    That information stays on your screen during step 3.</li>
+  <li><b>Place orders:</b> You may submit a buy order, sell order, both or neither.
+    <ul>
+      <li>Buy order: "I will buy up to X shares if the price is at most Y."</li>
+      <li>Sell order: "I will sell up to X shares if the price is at least Y."</li>
+      <li>You cannot spend more cash than you have. You cannot sell more shares than you own.</li>
+    </ul></li>
+  <li><b>Results:</b> The computer looks at all orders and finds one market price: the price at which the most
+    shares can be traded. Everyone who trades in that round trades at this same price. Then the dividend is drawn
+    and every share is paid.</li>
+</ol>
+
+<h4>Final Payment</h4>
+<ul>
+  <li>Show-up fee: {{ show_up_fee }}.</li>
+  <li>Trading: your cash at the end of the last paid round (1 point = 1 cent)</li>
+  <li>Forecast bonus: the computer picks one paid round at random. If your forecast in that round was within 10%
+    of the realized asset’s value from that round on, you earn 200 extra points ($2).</li>
+</ul>
+<p>On the next page there are a few questions to check your understanding of the instructions.</p>
+{{ next_button }}
+{{ endblock }}

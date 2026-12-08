@@ -1,0 +1,7 @@
+<div style="background:#f3f3f3;border-radius:10px;padding:14px 20px;margin-bottom:20px;display:flex;gap:28px;flex-wrap:wrap;font-size:1.05rem">
+  <div>{{ if practice }}<b style="color:#c0392b">PRACTICE round {{ period }}</b> (not paid){{ else }}<b>Round {{ period }} of {{ paid_rounds }}</b>{{ endif }}</div>
+  <div>Rounds left: <b>{{ rounds_left }}</b></div>
+  <div>True value of a share now: <b>{{ true_value }}</b> points</div>
+  <div>Your cash: <b>{{ cash }}</b></div>
+  <div>Your shares: <b>{{ shares }}</b></div>
+</div>

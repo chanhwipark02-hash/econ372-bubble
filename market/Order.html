@@ -1,0 +1,20 @@
+{{ block title }}Step 3: Your orders{{ endblock }}
+{{ block content }}
+{{ include_sibling 'Header.html' }}
+{{ include_sibling 'InfoBox.html' }}
+<p>You may submit a buy order, a sell order, both, or neither. To submit no order, leave the quantity at 0.</p>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+  <div style="flex:1;min-width:260px;background:#f3f3f3;border-radius:10px;padding:16px 20px">
+    <h5>Buy order</h5>
+    {{ formfield 'buy_qty' }}
+    {{ formfield 'buy_price' }}
+  </div>
+  <div style="flex:1;min-width:260px;background:#f3f3f3;border-radius:10px;padding:16px 20px">
+    <h5>Sell order</h5>
+    {{ formfield 'sell_qty' }}
+    {{ formfield 'sell_price' }}
+  </div>
+</div>
+<p style="margin-top:14px;color:#555">If you trade, you trade at the single market price, never at a worse price than your limit.</p>
+{{ next_button }}
+{{ endblock }}

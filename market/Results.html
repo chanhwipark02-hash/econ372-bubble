@@ -1,0 +1,21 @@
+{{ block title }}Step 4: Results{{ endblock }}
+{{ block content }}
+<p>{{ if practice }}<b style="color:#c0392b">PRACTICE round {{ period }}</b> (not paid){{ else }}<b>Round {{ period }} of {{ paid_rounds }}</b>{{ endif }}</p>
+<table class="table" style="max-width:640px">
+  <tr><th>Market price</th><td>{{ if had_trade }}<b>{{ price }}</b>{{ else }}No trade this round{{ endif }}</td></tr>
+  <tr><th>True value this round</th><td>{{ true_value }} points</td></tr>
+  <tr><th>Your forecast</th><td>{{ forecast }}</td></tr>
+  <tr><th>You bought / sold</th><td>{{ bought }} / {{ sold }} share(s)</td></tr>
+  <tr><th>Dividend drawn</th><td>{{ dividend }} points per share → you received {{ dividend_income }} points</td></tr>
+  <tr><th>Your cash now</th><td><b>{{ cash_end }}</b> points</td></tr>
+  <tr><th>Your shares now</th><td><b>{{ shares_end }}</b> shares</td></tr>
+</table>
+<h5>Market History:</h5>
+<table class="table table-sm" style="max-width:640px;text-align:center">
+  <tr><th>Round</th><th>True value</th><th>Market price</th><th>Shares traded</th><th>Dividend</th></tr>
+  {{ for h in history }}
+  <tr><td>{{ h.period }}</td><td>{{ h.value }}</td><td>{{ h.price }}</td><td>{{ h.volume }}</td><td>{{ h.dividend }}</td></tr>
+  {{ endfor }}
+</table>
+{{ next_button }}
+{{ endblock }}

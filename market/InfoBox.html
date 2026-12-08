@@ -1,0 +1,10 @@
+<div style="border:2px solid #141414;border-radius:10px;padding:16px 20px;margin-bottom:20px">
+  <p style="margin:0 0 6px 0"><b>Forecasts for this round:</b></p>
+  <p style="margin:0">Your forecast: <b>{{ own_forecast }}</b></p>
+  {{ if treatment == 'consensus' }}
+  <p style="margin:6px 0 0 0">The median forecast of all traders in your market: <b>{{ median_forecast }}</b></p>
+  {{ endif }}
+  {{ if treatment == 'loudest' }}
+  <p style="margin:6px 0 0 0">The median of the top three highest forecasts in your market: <b>{{ top3_median }}</b></p>
+  {{ endif }}
+</div>
